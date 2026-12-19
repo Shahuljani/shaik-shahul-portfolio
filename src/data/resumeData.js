@@ -1,3 +1,9 @@
+import heroConvocation from "../assets/hero-convocation.jpg";
+import visualEdtech from "../assets/visual-edtech.jpg";
+import visualQuantumBio from "../assets/visual-quantum-bio.jpg";
+import visualSkinoraAi from "../assets/visual-skinora-ai.jpg";
+import visualCareerAi from "../assets/visual-career-ai.jpg";
+
 export const PROFILE = {
   name: "Shaik Shahul",
   location: "Ponnur, Guntur District, Andhra Pradesh, India",
@@ -5,6 +11,12 @@ export const PROFILE = {
   headline: "Engineering AI systems & production web platforms.",
   summary:
     "Computer Science Engineering graduate specializing in Artificial Intelligence and Machine Learning, with hands-on experience in full-stack React & Python development, LLM post-training, and AWS cloud deployments.",
+  telemetry: [
+    "B.TECH CSE (AI & ML) · 2022–2026",
+    "29K+ ACTIVE USERS · MANA COLLEGE GUIDE",
+    "LLM POST-TRAINING · ETHARA AI",
+    "WEB & AI OPS · MAHARSH EDUTECH",
+  ],
   socials: [
     {
       label: "LinkedIn",
@@ -32,6 +44,84 @@ export const PROFILE = {
     },
   ],
 };
+
+export const CAREER_CHAPTERS = [
+  {
+    id: "chapter-01",
+    index: "01",
+    period: "2020 – 2026",
+    tag: "FOUNDATION & DEGREE",
+    title: "From Ponnur to B.Tech CSE (AI & ML)",
+    subtitle: "St. Thomas High School → Venkateshwara Jr. College → St. Ann’s College",
+    description:
+      "Built strong fundamentals in computer science, deep learning, and scalable system engineering while graduating in Computer Science & Engineering (AI & ML).",
+    metricValue: "2026",
+    metricLabel: "B.Tech AI & ML Graduate",
+    image: heroConvocation,
+    alt: "Back-view convocation photograph of Shaik Shahul facing sunlit campus",
+    anchor: "#education",
+  },
+  {
+    id: "chapter-02",
+    index: "02",
+    period: "PRODUCTION",
+    tag: "EDTECH INFRASTRUCTURE",
+    title: "Mana College Guide at Scale",
+    subtitle: "React.js · Flask/Django · AWS EC2 · Nginx · Gunicorn · Google Analytics",
+    description:
+      "Engineered and deployed a live education & EAPCET prediction platform serving students across Andhra Pradesh and Telangana with DNS, SSL, and AdSense monetization.",
+    metricValue: "29K+",
+    metricLabel: "Active Users · 612K Events",
+    image: visualEdtech,
+    alt: "Dark studio architectural wireframe visualization representing Mana College Guide student pathways",
+    anchor: "#mana-college-guide",
+  },
+  {
+    id: "chapter-03",
+    index: "03",
+    period: "BIOINFORMATICS",
+    tag: "QUANTUM + GENAI",
+    title: "AI Drug Discovery & Quantum Docking",
+    subtitle: "AlphaFold API · Gemini 1.5 Flash · PennyLane Quantum Computing",
+    description:
+      "Combined 3D protein structure exploration with LLM mechanism explanations and quantum binding-affinity simulations.",
+    metricValue: "~85%",
+    metricLabel: "Binding Accuracy Improvement",
+    image: visualQuantumBio,
+    alt: "Luminous 3D protein helix and quantum orbital docking visualization",
+    anchor: "#drug-discovery",
+  },
+  {
+    id: "chapter-04",
+    index: "04",
+    period: "COMPUTER VISION",
+    tag: "DUAL-MODE CNN",
+    title: "Skinora AI — Coastal & General Dermatology",
+    subtitle: "TensorFlow/Keras · OpenCV · Flask Inference API · React.js",
+    description:
+      "Architected dual-mode CNN models tuned for both common skin conditions and coastal UV/humidity conditions with real-time camera inference.",
+    metricValue: "2-Mode",
+    metricLabel: "Region-Aware CNN Engine",
+    image: visualSkinoraAi,
+    alt: "Optical lens and glass neural mesh wave visualization for Skinora AI",
+    anchor: "#skinora-ai",
+  },
+  {
+    id: "chapter-05",
+    index: "05",
+    period: "JAN 2026 – PRESENT",
+    tag: "INDUSTRY CAREER",
+    title: "LLM Post-Training & Production AI Operations",
+    subtitle: "Ethara AI (Intern) → Maharsh Edutech Private Limited (Associate)",
+    description:
+      "Transitioned from structured LLM output evaluation & alignment workflows into shipping full-stack production web systems and AI automation pipelines.",
+    metricValue: "LIVE",
+    metricLabel: "Web Dev & AI Ops Associate",
+    image: visualCareerAi,
+    alt: "Back-view studio photograph of engineer working with glowing neural waveforms",
+    anchor: "#experience",
+  },
+];
 
 export const PATHWAY_FILTERS = [
   { id: "all", label: "Full Pathway" },
@@ -127,6 +217,8 @@ export const PATHWAY_ITEMS = [
     title: "Mana College Guide",
     stack:
       "React.js · Tailwind CSS · Flask / Django · SQLite / MySQL · Firebase · AWS EC2 · Nginx · Google Analytics · Google AdSense",
+    image: visualEdtech,
+    imageAlt: "Mana College Guide dark architectural data pathway visualization",
     accent: true,
     bullets: [
       {
@@ -152,6 +244,8 @@ export const PATHWAY_ITEMS = [
     title: "AI Driven Drug Discovery & Medicine Interaction Explorer",
     stack:
       "React · Flask · Gemini 1.5 Flash API · AlphaFold API · PennyLane · Tailwind CSS · Python",
+    image: visualQuantumBio,
+    imageAlt: "3D protein folding and quantum docking orbital visualization",
     bullets: [
       {
         text: "Built a React & Flask platform visualizing 3D protein structures via AlphaFold API and generating natural-language drug mechanism and side-effect insights with Gemini 1.5 Flash API.",
@@ -175,6 +269,8 @@ export const PATHWAY_ITEMS = [
     repoUrl: "https://github.com/Shahuljani/Skinora-AI",
     stack:
       "React.js · Tailwind CSS · Python · TensorFlow / Keras · OpenCV · Flask · CNN · NumPy · Scikit-learn",
+    image: visualSkinoraAi,
+    imageAlt: "Skinora AI optical lens and neural mesh scan visualization",
     bullets: [
       {
         text: "Created a region-aware dual-mode CNN architecture covering common skin conditions and coastal-specific conditions such as sunburn/photodermatitis, tinea, actinic keratosis, and UV-induced hyperpigmentation.",
@@ -213,6 +309,8 @@ export const PATHWAY_ITEMS = [
     date: "May 4, 2026 – Present",
     stage: "Current Role · Full-Time",
     title: "Web Developer & AI Operations Associate — Maharsh Edutech Private Limited",
+    image: visualCareerAi,
+    imageAlt: "Back-view studio photograph of engineer working with glowing neural waveforms",
     live: true,
     bullets: [
       {
@@ -229,6 +327,23 @@ export const PATHWAY_ITEMS = [
       },
     ],
   },
+];
+
+export const MARQUEE_STACK = [
+  "React.js",
+  "Python",
+  "Flask",
+  "Django",
+  "AWS EC2",
+  "Gemini API",
+  "LangChain",
+  "TensorFlow",
+  "PennyLane",
+  "Firebase",
+  "Nginx",
+  "LLM Post-Training",
+  "Tailwind CSS",
+  "Docker & Linux",
 ];
 
 export const CAPABILITIES = [

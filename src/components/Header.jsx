@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
 const NAV_ITEMS = [
+  { label: "Reel", href: "#career-reel" },
   { label: "Pathway", href: "#pathway" },
   { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
@@ -61,20 +63,33 @@ export default function Header() {
         </button>
       </div>
 
-      {menuOpen && (
-        <nav id="mobile-nav-drawer" className="mobile-menu" aria-label="Mobile navigation">
-          {NAV_ITEMS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="mobile-nav-link"
-              onClick={() => setMenuOpen(false)}
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
-      )}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.nav
+            id="mobile-nav-drawer"
+            className="mobile-menu"
+            aria-label="Mobile navigation"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.22, ease: "easeOut" }}
+          >
+            {NAV_ITEMS.map((item, idx) => (
+              <motion.a
+                key={item.href}
+                href={item.href}
+                className="mobile-nav-link"
+                initial={{ opacity: 0, x: -12 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: idx * 0.04, duration: 0.2 }}
+                onClick={() => setMenuOpen(false)}
+              >
+                {item.label}
+              </motion.a>
+            ))}
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

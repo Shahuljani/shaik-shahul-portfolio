@@ -1,12 +1,21 @@
 import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { PATHWAY_FILTERS, PATHWAY_ITEMS } from "../data/resumeData";
 
 export default function Pathway() {
   const [activeFilter, setActiveFilter] = useState("all");
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [visibleIds, setVisibleIds] = useState(() => new Set());
   const listRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: listRef,
+    offset: ["start 65%", "end 70%"],
+  });
+  const scaleY = useSpring(scrollYProgress, {
+    stiffness: 140,
+    damping: 26,
+    restDelta: 0.001,
+  });
 
   const items =
     activeFilter === "all"
@@ -16,7 +25,17 @@ export default function Pathway() {
   useEffect(() => {
     const onHashChange = () => {
       const hash = window.location.hash.replace("#", "");
-      if (["education", "projects", "certifications", "experience"].includes(hash)) {
+      if (
+        [
+          "education",
+          "projects",
+          "certifications",
+          "experience",
+          "mana-college-guide",
+          "drug-discovery",
+          "skinora-ai",
+        ].includes(hash)
+      ) {
         setActiveFilter("all");
       }
     };
@@ -24,56 +43,12 @@ export default function Pathway() {
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
 
-  useEffect(() => {
-    const updateProgress = () => {
-      const el = listRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const viewportMid = window.innerHeight * 0.55;
-      const raw = (viewportMid - rect.top) / Math.max(rect.height, 1);
-      setScrollProgress(Math.min(1, Math.max(0, raw)));
-    };
-
-    updateProgress();
-    window.addEventListener("scroll", updateProgress, { passive: true });
-    window.addEventListener("resize", updateProgress);
-    return () => {
-      window.removeEventListener("scroll", updateProgress);
-      window.removeEventListener("resize", updateProgress);
-    };
-  }, [activeFilter]);
-
-  useEffect(() => {
-    const nodes = document.querySelectorAll(".pathway-item[data-id]");
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.getAttribute("data-id");
-            if (id) {
-              setVisibleIds((prev) => {
-                if (prev.has(id)) return prev;
-                const next = new Set(prev);
-                next.add(id);
-                return next;
-              });
-            }
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-    );
-
-    nodes.forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
-  }, [activeFilter]);
-
   return (
     <section className="pathway-section" id="pathway" aria-label="Career and Education Pathway">
       <div className="section-header">
         <p className="section-kicker">SEQUENCE // CAREER PATHWAY</p>
         <h2 className="section-heading">
-          From foundation to production AI systems — without the noise.
+          From foundation to production AI systems — told sequentially.
         </h2>
 
         <div className="pathway-tabs" role="tablist" aria-label="Filter pathway milestones">
@@ -88,7 +63,14 @@ export default function Pathway() {
                 className={`pathway-tab${isActive ? " is-active" : ""}`}
                 onClick={() => setActiveFilter(tab.id)}
               >
-                {tab.label}
+                <span>{tab.label}</span>
+                {isActive && (
+                  <motion.span
+                    layoutId="activeTabUnderline"
+                    className="pathway-tab-line"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  />
+                )}
               </button>
             );
           })}
@@ -97,28 +79,35 @@ export default function Pathway() {
 
       <div className="pathway-track-wrap" ref={listRef}>
         <div className="pathway-progress-track" aria-hidden="true">
-          <div
-            className="pathway-progress-fill"
-            style={{ transform: `scaleY(${scrollProgress})` }}
-          />
+          <motion.div className="pathway-progress-fill" style={{ scaleY }} />
         </div>
 
         <ol className="pathway-list">
-          {items.map((item) => {
-            const isVisible = visibleIds.has(item.id);
-            return (
-              <li
+          <AnimatePresence mode="popLayout">
+            {items.map((item, idx) => (
+              <motion.li
                 key={item.id}
-                id={item.anchor}
-                data-id={item.id}
-                className={`pathway-item${isVisible ? " is-visible" : ""}${
-                  item.live ? " is-live" : ""
-                }`}
+                id={item.anchor || item.id}
+                layout
+                initial={{ opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: 0.52,
+                  delay: Math.min(idx * 0.04, 0.2),
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className={`pathway-item${item.live ? " is-live" : ""}`}
               >
                 <div className="pathway-date">{item.date}</div>
 
                 <div className="pathway-node-col" aria-hidden="true">
-                  <span
+                  <motion.span
+                    initial={{ scale: 0.5, opacity: 0 }}
+                    whileInView={{ scale: 1, opacity: 1 }}
+                    viewport={{ once: true, amount: 0.4 }}
+                    transition={{ duration: 0.35 }}
                     className={`pathway-dot${item.accent ? " is-accent" : ""}${
                       item.live ? " is-live" : ""
                     }`}
@@ -147,10 +136,23 @@ export default function Pathway() {
                   {item.stack && <p className="pathway-stack">{item.stack}</p>}
                   {item.description && <p className="pathway-desc">{item.description}</p>}
 
+                  {item.image && (
+                    <motion.div
+                      className="pathway-media-strip"
+                      initial={{ opacity: 0, scale: 0.98 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      viewport={{ once: true, amount: 0.25 }}
+                      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      <img src={item.image} alt={item.imageAlt} className="pathway-media-img" />
+                      <div className="pathway-media-fade" aria-hidden="true" />
+                    </motion.div>
+                  )}
+
                   {item.bullets && (
                     <ul className="pathway-bullets">
-                      {item.bullets.map((bullet, idx) => (
-                        <li key={idx}>
+                      {item.bullets.map((bullet, bIdx) => (
+                        <li key={bIdx}>
                           {bullet.lead && <strong>{bullet.lead} — </strong>}
                           <span>{bullet.text}</span>
                           {bullet.highlight && (
@@ -161,9 +163,9 @@ export default function Pathway() {
                     </ul>
                   )}
                 </div>
-              </li>
-            );
-          })}
+              </motion.li>
+            ))}
+          </AnimatePresence>
         </ol>
       </div>
     </section>
