@@ -1,14 +1,18 @@
 # Shaik Shahul — Portfolio
 
-Minimalist personal portfolio built around a chronological career and education pathway.
+React + Vite personal portfolio inspired by the dark studio aesthetic of Higgsfield (`#000000` canvas, `#D1FE17` accent, `Space Grotesk` + `Inter` + `JetBrains Mono`), presenting Shaik Shahul's resume as an interactive chronological **Pathway** without boxed cards.
 
-## Highlights
+## Features
 
-- **Minimalist Header**: Displays `Shaik Shahul` on the left, clean navigation on desktop, and a responsive hamburger menu on mobile (`<= 768px`).
-- **Editorial Hero**: Features a golden-hour convocation back-view photograph paired with career objective and direct navigation links.
-- **Chronological Pathway**: Education, certifications, production projects, and professional experience presented along a continuous borderless timeline rather than boxed cards.
-- **Footer Links**: Direct links to LinkedIn, GitHub, email, and phone.
+- **Minimalist Sticky Header**: `Shaik Shahul` branding on the left, desktop section links, and a right-corner hamburger menu drawer on mobile viewports (`<= 768px`).
+- **Editorial Hero**: Back-view convocation photograph with dark studio scrim, career summary, and direct actions.
+- **Interactive Career Pathway**: Scroll-progress spine (`#D1FE17`), borderless chronological milestones, and category filters (`Full Pathway`, `Education`, `Projects`, `Certifications`, `Experience`).
+- **Capabilities & Footer**: Hairline-separated technical stack list and verified social/contact links (LinkedIn, GitHub, Email, Phone).
 
-## Deployment
+## Development
 
-Static site (`index.html`, `styles.css`, `script.js`, `assets/hero-convocation.jpg`) — ready to host directly with GitHub Pages, Vercel, or Netlify with zero build step.
+```bash
+npm install
+npm run dev
+npm run build
+```
